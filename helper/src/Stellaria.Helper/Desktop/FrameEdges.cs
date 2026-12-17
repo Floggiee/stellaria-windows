@@ -6,8 +6,9 @@ namespace Stellaria.Helper.Desktop;
 internal static class FrameEdges
 {
     public const int DefaultBorder = 10;
-    public const int MinimumBorder = 4;
+    public const int MinimumBorder = 0;
     public const int MaximumBorder = 24;
+    private const int BorderlessHitTarget = 10;
 
     public static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
 
@@ -19,7 +20,7 @@ internal static class FrameEdges
             return false;
         }
 
-        var size = $"{border}px";
+        var size = $"{(border == 0 ? BorderlessHitTarget : border)}px";
         var changed = false;
         foreach (var widget in widgets.OfType<JsonObject>())
         {

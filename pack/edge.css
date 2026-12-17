@@ -2,3 +2,45 @@ body {
   background: var(--surface-base);
   transition: background var(--duration) var(--ease-standard);
 }
+
+:root.borderless body {
+  background: transparent;
+}
+
+.hover-notch {
+  position: fixed;
+  z-index: 1;
+  display: none;
+  background: var(--m3-primary);
+  border-radius: var(--rounding-full);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--m3-primary) 55%, transparent);
+  pointer-events: none;
+}
+
+.hover-notch.visible {
+  display: block;
+}
+
+.hover-notch.top {
+  left: 50%;
+  bottom: 0;
+  width: 34px;
+  height: 4px;
+  transform: translate(-50%, 50%);
+}
+
+.hover-notch.right {
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+}
+
+.hover-notch.bottom {
+  top: 0;
+  right: 180px;
+  width: 34px;
+  height: 4px;
+  transform: translateY(-50%);
+}

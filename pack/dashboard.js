@@ -224,7 +224,8 @@ calendar.append(
     calendarTitle,
     element('button', { class: 'state-layer', title: t('Mois suivant'), onClick: () => changeMonth(1) }, icon('chevron_right')),
   ]),
-  element('div', { class: 'calendar-weekdays' }, ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].map((label, index) =>
+  element('div', { class: 'calendar-weekdays' }, Array.from({ length: 7 }, (_, index) =>
+    new Date(Date.UTC(2024, 0, index + 1)).toLocaleDateString(settings.locale, { weekday: 'short', timeZone: 'UTC' })).map((label, index) =>
     element('span', { class: index >= 5 ? 'weekend' : '', text: label }))),
   calendarDays,
 );

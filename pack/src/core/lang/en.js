@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "Show only the notification-area toggle",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "Hide the icons until the button is opened",
+  "Repères des zones de survol": "Hover-area indicators",
+  "Petites encoches indiquent où ouvrir les panneaux": "Small notches show where to open panels",
+  "Masquer les icônes de la zone de notification": "Hide notification-area icons",
+  "Afficher les icônes de la zone de notification": "Show notification-area icons",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}, {2} °C",
   "{0} %": "{0}%",

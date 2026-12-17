@@ -9,6 +9,7 @@ import {
   initTheme,
   keys,
   layout,
+  option,
   requestDashboard,
   requestDrawer,
   store,
@@ -34,6 +35,18 @@ const monitorRight = ((monitorInfo?.position.x ?? 0) + (monitorInfo?.size.width 
 const isRightEdge = () => window.innerHeight > window.innerWidth * 20 && window.screenX + window.innerWidth >= monitorRight - 1;
 const isBottomEdge = () => window.innerWidth > window.innerHeight * 20 && !isTopEdge();
 const recent = name => Date.now() - (store.get(drawerKey(name, monitor))?.at ?? 0) < 250;
+
+const edge = isTopEdge() ? 'top' : isRightEdge() ? 'right' : isBottomEdge() ? 'bottom' : null;
+if (edge) {
+  const hoverOption = { top: 'hoverDashboard', right: 'hoverOsd', bottom: 'hoverUtilities' }[edge];
+  const notch = document.createElement('span');
+  notch.className = `hover-notch ${edge}`;
+  notch.setAttribute('aria-hidden', 'true');
+  document.body.append(notch);
+  const updateNotch = () => notch.classList.toggle('visible', getOption('hoverNotches', false) && getOption(hoverOption, true));
+  option('hoverNotches', false, updateNotch);
+  option(hoverOption, true, updateNotch);
+}
 
 let cornerAt = 0;
 const inTopRightCorner = event =>

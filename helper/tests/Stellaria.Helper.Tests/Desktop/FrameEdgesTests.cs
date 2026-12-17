@@ -40,7 +40,7 @@ public sealed class FrameEdgesTests
     }
 
     [Theory]
-    [InlineData(1, "4px")]
+    [InlineData(0, "10px")]
     [InlineData(99, "24px")]
     public void The_thickness_stays_within_bounds(int border, string expected)
     {
@@ -49,5 +49,19 @@ public sealed class FrameEdgesTests
         FrameEdges.Apply(pack, border);
 
         Assert.Equal(expected, pack["widgets"]![1]!["presets"]![0]!["height"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void Borderless_frame_keeps_edge_hit_targets_and_the_sidebar()
+    {
+        var pack = Pack();
+
+        FrameEdges.Apply(pack, 0);
+
+        var edges = pack["widgets"]![1]!["presets"]!.AsArray();
+        Assert.Equal("10px", edges[0]!["height"]!.GetValue<string>());
+        Assert.Equal("10px", edges[1]!["width"]!.GetValue<string>());
+        Assert.Equal("10px", edges[2]!["height"]!.GetValue<string>());
+        Assert.Equal("48px", pack["widgets"]![0]!["presets"]![0]!["width"]!.GetValue<string>());
     }
 }

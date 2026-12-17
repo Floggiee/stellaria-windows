@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "Mostra solo il pulsante dell’area di notifica",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "Nasconde le icone finché non si apre il pulsante",
+  "Repères des zones de survol": "Indicatori delle aree al passaggio",
+  "Petites encoches indiquent où ouvrir les panneaux": "Piccole tacche indicano dove aprire i pannelli",
+  "Masquer les icônes de la zone de notification": "Nascondi le icone dell’area di notifica",
+  "Afficher les icônes de la zone de notification": "Mostra le icone dell’area di notifica",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}, {2} °C",
   "{0} %": "{0}%",

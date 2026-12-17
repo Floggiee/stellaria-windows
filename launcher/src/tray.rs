@@ -50,10 +50,10 @@ fn menu<R: Runtime>(app: &AppHandle<R>, labels: &TrayLabels) -> tauri::Result<Me
 
 pub fn create<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     let labels = TrayLabels {
-        open: "Ouvrir Stellaria".into(),
-        start: "Démarrer le thème".into(),
-        stop: "Arrêter le thème".into(),
-        quit: "Quitter".into(),
+        open: "Open Stellaria".into(),
+        start: "Start the theme".into(),
+        stop: "Stop the theme".into(),
+        quit: "Quit".into(),
         tooltip: "Stellaria".into(),
         update: None,
     };

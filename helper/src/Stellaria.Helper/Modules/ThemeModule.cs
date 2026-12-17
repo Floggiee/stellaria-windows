@@ -14,13 +14,14 @@ internal sealed partial class ThemeModule : IHelperModule
 
     private static readonly Dictionary<string, (int Minimum, int Maximum)?> s_settable = new(StringComparer.Ordinal)
     {
-        ["frameBorder"] = (4, 24),
+        ["frameBorder"] = (0, 24),
         ["frameRounding"] = (0, 40),
         ["activeWindow"] = null,
         ["doNotDisturb"] = null,
         ["clockSeconds"] = null,
         ["tintIcons"] = null,
         ["trayCollapse"] = null,
+        ["trayToggleOnly"] = null,
         ["island"] = null,
         ["desktopClock"] = null,
         ["hotCorner"] = null,
@@ -36,6 +37,7 @@ internal sealed partial class ThemeModule : IHelperModule
         ["hoverOsd"] = null,
         ["hoverUtilities"] = null,
         ["hoverPopouts"] = null,
+        ["hoverNotches"] = null,
         ["osdOnVolume"] = null,
         ["weather"] = null,
         ["lyrics"] = null,

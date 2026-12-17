@@ -268,6 +268,7 @@ function renderTray(systray) {
 const trayVisibleCount = 4;
 let trayExpanded = false;
 let trayCollapse = true;
+let trayToggleOnly = false;
 const trayToggle = element('button', {
   class: 'tray-item tray-toggle state-layer',
   onClick: () => {
@@ -278,19 +279,28 @@ const trayToggle = element('button', {
 
 function paintTrayOverflow(count) {
   const hiddenCount = trayCollapse && !trayExpanded ? Math.max(0, count - trayVisibleCount) : 0;
-  [...nodes.tray.querySelectorAll('.tray-item:not(.tray-toggle)')].forEach((button, index) => button.classList.toggle('collapsed', trayCollapse && !trayExpanded && index >= trayVisibleCount));
-  const needed = trayCollapse && count > trayVisibleCount;
+  [...nodes.tray.querySelectorAll('.tray-item:not(.tray-toggle)')].forEach((button, index) =>
+    button.classList.toggle('collapsed', !trayExpanded && (trayToggleOnly || (trayCollapse && index >= trayVisibleCount))));
+  const needed = (trayToggleOnly && count > 0) || (trayCollapse && count > trayVisibleCount);
   if (!needed) {
     trayToggle.remove();
     return;
   }
   nodes.tray.append(trayToggle);
   trayToggle.querySelector('.icon').textContent = trayExpanded ? 'expand_less' : 'expand_more';
-  trayToggle.title = trayExpanded ? t('Réduire la zone de notification') : t('{0} de plus', hiddenCount);
+  trayToggle.title = trayToggleOnly
+    ? t(trayExpanded ? 'Masquer les icônes de la zone de notification' : 'Afficher les icônes de la zone de notification')
+    : trayExpanded ? t('Réduire la zone de notification') : t('{0} de plus', hiddenCount);
 }
 
 option('trayCollapse', true, value => {
   trayCollapse = Boolean(value);
+  trayExpanded = false;
+  paintTrayOverflow(trayNodes.size);
+});
+
+option('trayToggleOnly', false, value => {
+  trayToggleOnly = Boolean(value);
   trayExpanded = false;
   paintTrayOverflow(trayNodes.size);
 });
@@ -897,7 +907,7 @@ if (await isPrimaryMonitor()) {
   option('frameBorder', 10, value => configure('frame.border', Number.isInteger(value) ? value : 10));
   const appOptions = {
     frameBorder: 10, frameRounding: 25, activeWindow: true, doNotDisturb: false, clockSeconds: false, tintIcons: true,
-    trayCollapse: true, island: true, desktopClock: true, hotCorner: true, toasts: true, systemToasts: true,
+    trayCollapse: true, trayToggleOnly: false, hoverNotches: false, island: true, desktopClock: true, hotCorner: true, toasts: true, systemToasts: true,
     idleScreen: true, gameMode: false, language: 'auto', hideTaskbar: true, smartScheme: true, windowsColors: false,
     windowsTitleBars: false, hoverDashboard: true, hoverOsd: true, hoverUtilities: true, hoverPopouts: true, osdOnVolume: true,
     weather: true, lyrics: true, idleMinutes: 10, wallpaperDirectory: '', batteryAlerts: true, visualiser: false,

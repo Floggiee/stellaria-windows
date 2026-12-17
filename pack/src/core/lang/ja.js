@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "通知領域の開閉ボタンのみを表示",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "ボタンを開くまでアイコンを非表示",
+  "Repères des zones de survol": "ホバー領域の目印",
+  "Petites encoches indiquent où ouvrir les panneaux": "小さな目印でパネルを開く場所を表示",
+  "Masquer les icônes de la zone de notification": "通知領域のアイコンを隠す",
+  "Afficher les icônes de la zone de notification": "通知領域のアイコンを表示",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}、{2} °C",
   "{0} %": "{0}%",

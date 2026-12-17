@@ -295,6 +295,7 @@ function desktopPage() {
       optionRow('hideTaskbar', true, 'dock_to_left', t('Remplacer la barre des tâches'), t('Masque la barre Windows : la barre Stellaria liste les fenêtres ouvertes')),
       optionRow('activeWindow', true, 'select_window', t('Fenêtre active dans la barre'), t("Icône et titre de la fenêtre au premier plan")),
       optionRow('trayCollapse', true, 'unfold_less', t('Replier la zone de notification'), t('Quatre icônes restent visibles, les autres sont derrière une flèche')),
+      optionRow('trayToggleOnly', false, 'expand_more', t('Afficher uniquement le bouton de la zone de notification'), t('Masque les icônes jusqu’à l’ouverture du bouton')),
     ]),
     section(t("Écran d'inactivité"), [
       optionRow('idleScreen', true, 'nightlight', t("Afficher l'écran d'inactivité"), t("Horloge, météo et média sur le fond flouté. Le verrouillage de Windows n'est pas modifié.")),
@@ -320,6 +321,7 @@ function panelsPage() {
       optionRow('hoverOsd', true, 'volume_up', t('Volume et micro'), t('Survol du milieu du bord droit')),
       optionRow('hoverUtilities', true, 'widgets', t('Utilitaires'), t('Survol du coin bas droit')),
       optionRow('hoverPopouts', true, 'left_panel_open', t('Mini-panneaux de la barre'), t('Survol des icônes de la barre')),
+      optionRow('hoverNotches', false, 'drag_handle', t('Repères des zones de survol'), t('Petites encoches indiquent où ouvrir les panneaux')),
     ]),
     section(t('Affichage automatique'), [
       optionRow('osdOnVolume', true, 'tune', t('Volume à chaque changement'), t("Montre l'indicateur quand le volume change")),

@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "Показывать только кнопку области уведомлений",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "Скрывать значки, пока кнопка не открыта",
+  "Repères des zones de survol": "Метки областей наведения",
+  "Petites encoches indiquent où ouvrir les panneaux": "Небольшие метки показывают, где открываются панели",
+  "Masquer les icônes de la zone de notification": "Скрыть значки области уведомлений",
+  "Afficher les icônes de la zone de notification": "Показать значки области уведомлений",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}, {2} °C",
   "{0} %": "{0}%",

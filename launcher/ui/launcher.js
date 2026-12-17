@@ -101,6 +101,8 @@ const strings = {
     keepMine: 'Garder mes couleurs', welcomeKeys: 'Raccourcis essentiels', next: 'Suivant', previous: 'Précédent', finish: 'Commencer',
     replayWelcome: "Revoir l'accueil", welcomeRow: 'Écran de premier lancement',
     background: 'Arrière-plan', backgroundText: 'Lignes topographiques aux couleurs du thème',
+    optTrayToggleOnly: 'Afficher uniquement le bouton de la zone de notification', optTrayToggleOnlyText: 'Masque les icônes jusqu’à l’ouverture du bouton',
+    optHoverNotches: 'Repères des zones de survol', optHoverNotchesText: 'Petites encoches indiquent où ouvrir les panneaux',
   },
   en: {
     home: 'Home', discover: 'Discover', library: 'Library', news: 'News', settings: 'Settings',
@@ -200,6 +202,8 @@ const strings = {
     keepMine: 'Keep my colours', welcomeKeys: 'Shortcuts to remember', next: 'Next', previous: 'Previous', finish: 'Get started',
     replayWelcome: 'Show the welcome again', welcomeRow: 'The first-run screen',
     background: 'Background', backgroundText: "Contour lines in the theme's colours",
+    optTrayToggleOnly: 'Show only the notification-area toggle', optTrayToggleOnlyText: 'Hide the icons until the button is opened',
+    optHoverNotches: 'Hover-area indicators', optHoverNotchesText: 'Small notches show where to open panels',
   },
 };
 
@@ -2069,7 +2073,7 @@ const themeVariants = ['tonalspot', 'vibrant', 'expressive', 'fidelity', 'conten
 const capitalized = value => value.charAt(0).toUpperCase() + value.slice(1);
 const schemeLabel = (name, flavour) => `${schemeNames[name] ?? capitalized(name)}${flavour === 'default' || flavour === 'medium' ? '' : ` ${capitalized(flavour)}`}`;
 
-const frameDefaults = { frameBorder: [10, 4, 24], frameRounding: [25, 0, 40] };
+const frameDefaults = { frameBorder: [10, 0, 24], frameRounding: [25, 0, 40] };
 const optionKey = name => `opt${name[0].toUpperCase()}${name.slice(1)}`;
 
 function frameValue(name) {
@@ -2339,6 +2343,7 @@ function barTab() {
     customizeSection('barGroup', [
       optionSwitch('hideTaskbar', 'dock_to_left'),
       optionSwitch('trayCollapse', 'unfold_less'),
+      optionSwitch('trayToggleOnly', 'expand_more'),
       optionSwitch('clockSeconds', 'timer'),
       optionSwitch('tintIcons', 'colorize'),
     ]),
@@ -2400,6 +2405,7 @@ function panelsTab() {
       optionSwitch('hoverOsd', 'volume_up'),
       optionSwitch('hoverUtilities', 'widgets'),
       optionSwitch('hoverPopouts', 'left_panel_open'),
+      optionSwitch('hoverNotches', 'drag_handle'),
     ]),
     customizeSection('notificationsGroup', [
       optionSwitch('doNotDisturb', 'do_not_disturb_on'),

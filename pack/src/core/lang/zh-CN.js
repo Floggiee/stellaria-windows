@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "仅显示通知区域切换按钮",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "打开按钮前隐藏图标",
+  "Repères des zones de survol": "悬停区域指示标记",
+  "Petites encoches indiquent où ouvrir les panneaux": "小标记提示面板的打开位置",
+  "Masquer les icônes de la zone de notification": "隐藏通知区域图标",
+  "Afficher les icônes de la zone de notification": "显示通知区域图标",
   "{0} : {1}": "{0}：{1}",
   "{0} : {1}, {2} °C": "{0}：{1}，{2} °C",
   "{0} %": "{0}%",

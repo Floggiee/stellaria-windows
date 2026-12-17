@@ -50,6 +50,7 @@ public sealed class HealthAndThemeTests
     [Fact]
     public void The_app_can_change_whitelisted_options_within_their_range()
     {
+        Assert.Equal(0, ThemeModule.ValidateSetting("frameBorder", JsonValue.Create(0))!.GetValue<int>());
         Assert.Equal(16, ThemeModule.ValidateSetting("frameBorder", JsonValue.Create(16))!.GetValue<int>());
         Assert.True(ThemeModule.ValidateSetting("doNotDisturb", JsonValue.Create(true))!.GetValue<bool>());
     }

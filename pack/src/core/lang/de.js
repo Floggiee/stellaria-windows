@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "Nur die Schaltfläche für den Infobereich anzeigen",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "Symbole erst nach dem Öffnen der Schaltfläche anzeigen",
+  "Repères des zones de survol": "Hinweise für Hoverbereiche",
+  "Petites encoches indiquent où ouvrir les panneaux": "Kleine Markierungen zeigen, wo sich Bereiche öffnen",
+  "Masquer les icônes de la zone de notification": "Symbole im Infobereich ausblenden",
+  "Afficher les icônes de la zone de notification": "Symbole im Infobereich anzeigen",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}, {2} °C",
   "{0} %": "{0} %",

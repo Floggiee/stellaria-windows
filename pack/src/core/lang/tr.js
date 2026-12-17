@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "Yalnızca bildirim alanı düğmesini göster",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "Düğme açılana kadar simgeleri gizle",
+  "Repères des zones de survol": "Üzerine gelme alanı göstergeleri",
+  "Petites encoches indiquent où ouvrir les panneaux": "Küçük işaretler panellerin nerede açılacağını gösterir",
+  "Masquer les icônes de la zone de notification": "Bildirim alanı simgelerini gizle",
+  "Afficher les icônes de la zone de notification": "Bildirim alanı simgelerini göster",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}, {2} °C",
   "{0} %": "%{0}",

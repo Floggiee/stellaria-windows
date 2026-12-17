@@ -1,4 +1,10 @@
 export default {
+  "Afficher uniquement le bouton de la zone de notification": "알림 영역 토글 버튼만 표시",
+  "Masque les icônes jusqu’à l’ouverture du bouton": "버튼을 열 때까지 아이콘 숨기기",
+  "Repères des zones de survol": "호버 영역 표시기",
+  "Petites encoches indiquent où ouvrir les panneaux": "작은 표시로 패널을 여는 위치 안내",
+  "Masquer les icônes de la zone de notification": "알림 영역 아이콘 숨기기",
+  "Afficher les icônes de la zone de notification": "알림 영역 아이콘 표시",
   "{0} : {1}": "{0}: {1}",
   "{0} : {1}, {2} °C": "{0}: {1}, {2} °C",
   "{0} %": "{0}%",
